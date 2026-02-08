@@ -1,17 +1,18 @@
 [build-system]
 requires = [
     "poetry-core>=1.0.0",
-    "Cython>=^0.29",
-    "numpy >=1.21.1",
+    "Cython>=3.0.0",
+    "numpy >=2.0.0",
+    "setuptools"
 ]
 build-backend = "poetry.core.masonry.api"
 
 [tool.poetry]
-name = "zigzag"
-version = "0.3.2"
+name = "zigzag-reload"
+version = "0.4.1"
 readme = "README.md"
-homepage = "https://github.com/jbn/ZigZag"
-repository = "https://github.com/jbn/ZigZag"
+homepage = "https://github.com/zillionare/ZigZag"
+repository = "https://github.com/zillionare/ZigZag"
 description = "Package for finding peaks and valleys of time series."
 authors = ["generativist <jbn@abreka.com>"]
 license = "BSD-3-Clause"
@@ -23,18 +24,20 @@ include = [
     "CHANGES.txt"
 ]
 
+
 [tool.poetry.dependencies]
-python = ">=3.8"
-numpy = ">=1.21.1"
-Cython = "^0.29"
+python = ">=3.10,<3.14"
+Cython = ">=0.29"
+numpy = "^2.0.0"
 
 [tool.poetry.build]
 generate-setup-file = false
 script = "build.py"
 
-[tool.poetry.dev-dependencies]
+[tool.poetry.group.dev.dependencies]
 pytest = "^7.1.2"
-pandas = ">=0.22,<2.0"
+pandas = ">=2.2.2"
+setuptools = "^75.8.0"
 
 [tool.pytest.ini_options]
 minversion = "6.0"
